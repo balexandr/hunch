@@ -42,35 +42,35 @@ export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, gene
       <div className={styles.modal}>
         <button className={styles.closeBtn} onClick={onDismiss} aria-label="Close"><IconClose /></button>
         <div className={`${styles.status} ${won ? styles.statusWon : styles.statusLost}`}>
-          {won ? '// target acquired' : '// target lost'}
+          {won ? (winClue === 1 ? 'First-clue genius!' : winClue <= 2 ? 'Great hunch!' : 'Got it!') : 'So close!'}
         </div>
         <div className={styles.answer}>{puzzle.answer}</div>
         {won && (
           <div className={styles.score}>
-            score: <span className={styles.scoreVal}>{score}/5</span>
-            &nbsp;· identified on clue #{winClue}
+            Score <span className={styles.scoreVal}>{score}/5</span>
+            &nbsp;· solved on clue {winClue}
           </div>
         )}
         {!won && (
-          <div className={styles.score}>better luck tomorrow</div>
+          <div className={styles.score}>The answer was above. New puzzle tomorrow!</div>
         )}
         <div className={styles.squares}>
           {squareStates.map((state, i) => <IconResultSquare key={i} state={state} />)}
         </div>
         <div className={styles.actions}>
           <button className={styles.btnShare} onClick={handleShare}>
-            share result
+            Share result
           </button>
           <button className={styles.btnStats} onClick={onShowStats}>
-            view stats
+            Stats
           </button>
         </div>
         {won && (
           <button className={styles.btnLeaderboard} onClick={onViewLeaderboard}>
-            <IconLeaderboard size={14} /> today's leaderboard
+            <IconLeaderboard size={14} /> Today's leaderboard
           </button>
         )}
-        {copied && <div className={styles.copied}><IconCheckmark size={13} /> copied to clipboard</div>}
+        {copied && <div className={styles.copied}><IconCheckmark size={13} /> Copied to clipboard</div>}
       </div>
     </div>
   );

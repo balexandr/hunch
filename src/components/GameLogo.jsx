@@ -1,14 +1,14 @@
-export function GameLogo() {
+// Hunch mark: a ruled index card with a "?", another card peeking behind.
+// Same drawing lives in the hub as HunchIcon.
+export function GameLogo({ size = 26 }) {
   return (
-    <svg viewBox="0 0 48 48" width="26" height="26" aria-hidden="true" style={{ flexShrink: 0 }}>
-      <circle cx="24" cy="24" r="20" fill="none" stroke="#c9a227" strokeWidth="1.5" opacity="0.35" />
-      <circle cx="24" cy="24" r="13" fill="none" stroke="#c9a227" strokeWidth="1.5" opacity="0.6" />
-      <circle cx="24" cy="24" r="6"  fill="none" stroke="#c9a227" strokeWidth="1.5" />
-      <line x1="24" y1="2"  x2="24" y2="16" stroke="#c9a227" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="24" y1="32" x2="24" y2="46" stroke="#c9a227" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="2"  y1="24" x2="16" y2="24" stroke="#c9a227" strokeWidth="1.5" strokeLinecap="round" />
-      <line x1="32" y1="24" x2="46" y2="24" stroke="#c9a227" strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="24" cy="24" r="2" fill="#c9a227" />
+    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true" style={{ flexShrink: 0 }}>
+      <rect x="10" y="6" width="32" height="24" rx="3" fill="#e9e5dc" transform="rotate(8 26 18)"/>
+      <rect x="6" y="14" width="34" height="26" rx="3" fill="#ffffff" stroke="#c9c5bc" strokeWidth="1"/>
+      <rect x="6" y="14" width="34" height="3.5" rx="1.5" fill="#e06a6a"/>
+      <line x1="9" y1="25" x2="37" y2="25" stroke="#bcd3f5" strokeWidth="1"/>
+      <line x1="9" y1="32" x2="37" y2="32" stroke="#bcd3f5" strokeWidth="1"/>
+      <text x="23" y="36" textAnchor="middle" fontFamily="Fredoka, sans-serif" fontWeight="700" fontSize="17" fill="#0ea5e9">?</text>
     </svg>
   );
 }

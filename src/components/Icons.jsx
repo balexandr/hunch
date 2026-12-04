@@ -1,4 +1,4 @@
-// Small line-art icon set replacing emoji in Zero In's UI. Matches the
+// Small line-art icon set replacing emoji in Hunch's UI. Matches the
 // 24x24 viewBox / stroke / currentColor style the rest of the suite
 // uses. Share text is NOT touched by this: generateShareText() in
 // useGameState.js builds the actual shared result string (guess count
@@ -73,9 +73,9 @@ export function IconLeaderboard({ size = 20, ...props }) {
 // fills instead of whatever color an OS's emoji font happens to render.
 export function IconResultSquare({ state, size = 16, ...props }) {
   const colors = {
-    correct: '#22c55e',
-    wrong: '#ef4444',
-    unused: 'rgba(255,255,255,0.12)',
+    correct: '#2f9e62',
+    wrong: '#c4513a',
+    unused: '#e6dccf',
   };
   return (
     <svg width={size} height={size} viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" {...props}>

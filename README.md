@@ -1,33 +1,27 @@
-# Zero In: Daily Trivia Puzzle
+# Hunch
 
-A daily puzzle game where you identify a person, place, or thing from five progressively-revealed clues. Fewer clues used, higher your score.
+**[hunch.noodlegames.co](https://hunch.noodlegames.co)** · part of [NoodleGames](https://noodlegames.co)
 
-Part of the [NoodleGames](https://noodlegames.co) family alongside **Squint** and **Knot**.
+A daily guessing game: one hidden answer (an animal, a food, a place, an
+invention, sometimes a famous name) and five clues revealed hardest to
+easiest. Guess or skip; you get five guesses. Score = 6 minus the clue you
+solved on.
 
----
+## Dev
 
-## How to play
-
-One clue is shown at a time. Guess, or skip to reveal the next clue. Either way, up to **5 clues** unlock and you get **5 guesses** total.
-
-- 🟩 Correct guess · 🟥 Wrong guess · ⬛ Skipped · ⬜ Unused
-- Score = `6 − (clue you solved it on)`, so guessing right on clue 1 scores highest.
-- Resets daily at **midnight ET**.
-
----
-
-## Sharing
-
-After the puzzle ends you can share a result grid showing which clue you solved on (or that you missed it), no spoilers. Once you've finished at least one NoodleGame today, a **Share all completed** button appears in the footer, letting you share every game you've solved today in one message.
-
----
-
-## Stack
-
-React + Vite · CSS Modules · localStorage · GitHub Pages
-
----
+```
+npm install
+npm run dev
+```
 
 ## Puzzles
 
-Puzzles run from **June 22, 2026** onward (193 days, through December 2026), stored in `src/data/puzzles.json` keyed by date. Each entry has an answer, accepted aliases/misspellings, and 5 ordered clues.
+Puzzles live in `src/data/puzzles.json`, keyed by date. New-style puzzles
+(from 2026-12-04) are written in `scripts/content/*.json` and placed by:
+
+```
+node scripts/build-fun-pool.mjs --check   # rules: no repeats, no answer in clues, length, wording
+node scripts/build-fun-pool.mjs           # writes dates from --from (default 2026-12-04)
+```
+
+Design notes: [GAME_DESIGN.md](GAME_DESIGN.md).

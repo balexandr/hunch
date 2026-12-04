@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://zeroin.noodlegames.co/sitemap.xml
+Sitemap: https://hunch.noodlegames.co/sitemap.xml

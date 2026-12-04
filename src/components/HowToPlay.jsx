@@ -6,23 +6,23 @@ export function HowToPlay({ onClose }) {
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={e => e.stopPropagation()}>
         <button className={styles.close} onClick={onClose} aria-label="Close"><IconClose /></button>
-        <div className={styles.title}>// how to play</div>
+        <div className={styles.title}>How to play</div>
         <div className={styles.body}>
-          <p>Each day a new target is classified. You receive <strong>5 clues</strong> ordered from hardest to easiest.</p>
-          <p>Clue #1 is always visible. A wrong guess reveals the next clue. You have <strong>5 attempts</strong>.</p>
-          <p>The earlier you identify the target, the higher your score.</p>
+          <p>Every day there&apos;s one hidden answer: an animal, a food, a place, an invention, a famous name… You get <strong>5 clues</strong>, from hardest to easiest.</p>
+          <p>Clue 1 is face up. A wrong guess (or a skip) flips the next card. You get <strong>5 guesses</strong>.</p>
+          <p>Got a hunch? Go for it early. The fewer clues you need, the higher your score.</p>
           <div className={styles.examples}>
             <div className={styles.exRow}>
               <IconResultSquare state="correct" />
-              <span>correct guess</span>
+              <span>Right</span>
             </div>
             <div className={styles.exRow}>
               <IconResultSquare state="wrong" />
-              <span>wrong guess</span>
+              <span>Wrong</span>
             </div>
             <div className={styles.exRow}>
               <IconResultSquare state="unused" />
-              <span>unused attempt</span>
+              <span>Not used</span>
             </div>
           </div>
         </div>

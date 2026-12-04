@@ -1,11 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="7" fill="#06080c"/>
-  <circle cx="16" cy="16" r="13" fill="none" stroke="#c9a227" stroke-width="1"   opacity="0.35"/>
-  <circle cx="16" cy="16" r="9"  fill="none" stroke="#c9a227" stroke-width="1"   opacity="0.6"/>
-  <circle cx="16" cy="16" r="5"  fill="none" stroke="#c9a227" stroke-width="1.2"/>
-  <line x1="16" y1="2"  x2="16" y2="10" stroke="#c9a227" stroke-width="1.2" stroke-linecap="round"/>
-  <line x1="16" y1="22" x2="16" y2="30" stroke="#c9a227" stroke-width="1.2" stroke-linecap="round"/>
-  <line x1="2"  y1="16" x2="10" y2="16" stroke="#c9a227" stroke-width="1.2" stroke-linecap="round"/>
-  <line x1="22" y1="16" x2="30" y2="16" stroke="#c9a227" stroke-width="1.2" stroke-linecap="round"/>
-  <circle cx="16" cy="16" r="1.5" fill="#c9a227"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="11" fill="#f6f4ef"/>
+  <rect x="10" y="6" width="32" height="24" rx="3" fill="#e9e5dc" transform="rotate(8 26 18)"/>
+      <rect x="6" y="14" width="34" height="26" rx="3" fill="#ffffff" stroke="#c9c5bc" stroke-width="1"/>
+      <rect x="6" y="14" width="34" height="3.5" rx="1.5" fill="#e06a6a"/>
+      <line x1="9" y1="25" x2="37" y2="25" stroke="#bcd3f5" stroke-width="1"/>
+      <line x1="9" y1="32" x2="37" y2="32" stroke="#bcd3f5" stroke-width="1"/>
+      <text x="23" y="36" text-anchor="middle" font-family="Arial Rounded MT Bold, Arial, sans-serif" font-weight="700" font-size="17" fill="#0ea5e9">?</text>
 </svg>

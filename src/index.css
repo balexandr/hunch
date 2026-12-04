@@ -1,119 +1,50 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+/* Hunch: quiz night on index cards. Off-white page, ink-black text,
+   ruled white cards, one sky-blue accent. */
 :root {
-  --amber: #c9a227;
-  --amber-dim: rgba(201, 162, 39, 0.15);
-  --amber-glow: rgba(201, 162, 39, 0.18);
-  --accent: var(--amber);
-  --accent-hover: #e0b82f;
-  --accent-subtle: var(--amber-dim);
-  --bg: #06080c;
-  --surface: #0d1117;
-  --surface2: #161b22;
-  --border: rgba(255, 255, 255, 0.08);
-  --text: #e8e9ea;
-  --text-muted: #6b7280;
-  --green: #22c55e;
-  --red: #ef4444;
-  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface2: #eeebe4;
+  --border: rgba(29, 34, 38, 0.12);
+  --border-strong: rgba(29, 34, 38, 0.22);
+  --text: #1d2226;
+  --text-muted: #6b7178;
+  --accent: #0ea5e9;
+  --accent-hover: #0284c7;
+  --accent-subtle: rgba(14, 165, 233, 0.12);
+  --accent-deep: #0369a1;
+  --rule-red: #e06a6a;
+  --rule-blue: rgba(59, 130, 246, 0.14);
+  --green: #2f9e62;
+  --green-subtle: rgba(47, 158, 98, 0.12);
+  --red: #c4513a;
+  --red-subtle: rgba(196, 81, 58, 0.1);
+  --card-stock: #e9e5dc;
   --font-sans: 'Inter', system-ui, sans-serif;
-  --radius: 6px;
+  --font-round: 'Fredoka', 'Inter', sans-serif;
+  /* Legacy names some shared components still read. */
+  --amber: var(--accent);
+  --amber-dim: var(--accent-subtle);
+  --font-mono: var(--font-sans);
+  --radius: 10px;
+  --shadow-card: 0 1px 2px rgba(29, 34, 38, 0.08), 0 6px 14px rgba(29, 34, 38, 0.06);
 }
 
 html, body {
-  height: 100%;
+  min-height: 100%;
   background: var(--bg);
-  /* Subtle amber targeting grid */
-  background-image:
-    linear-gradient(rgba(201, 162, 39, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(201, 162, 39, 0.04) 1px, transparent 1px);
-  background-size: 52px 52px;
   color: var(--text);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
 
-/* A faint radar beam sweeps the whole page, echoing the in-game radar
-   crosshair (see App.module.css's own radarSweep) but slower, since this
-   one is ambient chrome rather than a countdown element. */
-body::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background: conic-gradient(
-    from 0deg at 50% 50%,
-    rgba(201, 162, 39, 0.12) 0deg,
-    transparent 25deg,
-    transparent 360deg
-  );
-  animation: bgRadarSweep 18s linear infinite;
-  z-index: 0;
-}
+#root { min-height: 100vh; display: flex; flex-direction: column; }
 
-@keyframes bgRadarSweep {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
+button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
+input { font-family: inherit; }
 
-#root {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-button {
-  cursor: pointer;
-  border: none;
-  background: none;
-  font-family: inherit;
-}
-
-input {
-  font-family: inherit;
-}
-
-@keyframes radarSweep {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-@keyframes ringPulse {
-  0%, 100% { opacity: 0.08; }
-  50%       { opacity: 0.18; }
-}
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  20%       { transform: translateX(-6px); }
-  40%       { transform: translateX(6px); }
-  60%       { transform: translateX(-4px); }
-  80%       { transform: translateX(4px); }
-}
-
-@keyframes targetLock {
-  0%   { transform: scale(1.4); opacity: 0; }
-  60%  { transform: scale(0.95); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
-}
-
-@keyframes blipIn {
-  from { opacity: 0; transform: scale(0.7); }
-  to   { opacity: 1; transform: scale(1); }
-}
-
-@keyframes titleGlow {
-  0%, 100% { text-shadow: 0 0 12px rgba(201, 162, 39, 0.4), 0 0 4px rgba(201, 162, 39, 0.2); }
-  50%       { text-shadow: 0 0 24px rgba(201, 162, 39, 0.7), 0 0 8px rgba(201, 162, 39, 0.4), 0 0 48px rgba(201, 162, 39, 0.12); }
-}
-
-@keyframes blink {
-  0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
-}
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(24px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes popIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }

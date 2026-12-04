@@ -1,6 +1,6 @@
-// Zero In's own definition of what counts as winning: guessed right on
+// Hunch's own definition of what counts as winning: guessed right on
 // an earlier clue scores higher (matches the 'desc' sort_direction
-// seeded for 'zero-in' in leaderboard_games — same 6 - winClue formula
+// seeded for 'hunch' in leaderboard_games — same 6 - winClue formula
 // useGameState.js already uses for the in-game score). Every game
 // writes its own version of this — the shared leaderboard.js never
 // needs to know what a "clue" is. Only 5 possible values though, so

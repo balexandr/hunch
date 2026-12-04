@@ -1,0 +1,486 @@
+[
+ {
+  "a": "Scrabble",
+  "al": [],
+  "m": [
+   "scrable",
+   "skrabble"
+  ],
+  "c": [
+   "A standard English set has 100 tiles.",
+   "Its inventor, an out-of-work architect, worked out letter values by counting letters on a newspaper front page.",
+   "Using all seven of your tiles in one turn earns a 50-point bonus.",
+   "Q and Z are worth 10 points each.",
+   "The word game where you build crossword-style words with letter tiles."
+  ]
+ },
+ {
+  "a": "Walrus",
+  "al": [
+   "walruses"
+  ],
+  "m": [
+   "wallrus",
+   "walris"
+  ],
+  "c": [
+   "It can eat thousands of clams in one feeding by sucking them out of their shells.",
+   "It uses its tusks to haul itself out of the water onto ice.",
+   "Its whiskers are so sensitive it can find clams on the dark seafloor.",
+   "It can slow its heart to save oxygen during long dives.",
+   "A huge, tusked, whiskered Arctic marine mammal."
+  ]
+ },
+ {
+  "a": "Lasagna",
+  "al": [
+   "lasagne"
+  ],
+  "m": [
+   "lazagna",
+   "lasanga"
+  ],
+  "c": [
+   "A 14th-century English cookbook, The Forme of Cury, includes an early version called loseyn.",
+   "Garfield the cartoon cat is obsessed with it.",
+   "Its name comes from a Greek word for a cooking pot or flat dough.",
+   "In Bologna, it's traditionally made with green spinach pasta.",
+   "Baked Italian layered pasta dish."
+  ]
+ },
+ {
+  "a": "Snowflake",
+  "al": [
+   "snowflakes"
+  ],
+  "m": [
+   "snow flake"
+  ],
+  "c": [
+   "It can take about an hour to fall from a cloud to the ground.",
+   "Wilson Bentley of Vermont was the first person to photograph a single one, in 1885.",
+   "Almost all of them have six sides because of how water molecules bond.",
+   "The Guinness record for the largest one claims about 38 centimeters, from Montana in 1887.",
+   "A delicate ice crystal falling from a winter sky."
+  ]
+ },
+ {
+  "a": "Hippopotamus",
+  "al": [
+   "hippo",
+   "hippos",
+   "hippopotami"
+  ],
+  "m": [
+   "hipopotamus",
+   "hippopotomus"
+  ],
+  "c": [
+   "Despite its bulk, it can outrun a human on land.",
+   "It secretes a reddish oily fluid that works like sunscreen.",
+   "Its closest living relatives are whales.",
+   "It can't actually swim; it walks or bounces along river bottoms.",
+   "A huge, barrel-shaped African animal that spends its days in water."
+  ]
+ },
+ {
+  "a": "Tiramisu",
+  "al": [
+   "tiramisù"
+  ],
+  "m": [
+   "tirimisu",
+   "tiramasu"
+  ],
+  "c": [
+   "Italy listed it as a traditional food of the Friuli Venezia Giulia region in 2017.",
+   "Its name means 'pick me up' in Italian.",
+   "It became famous from restaurants in northeastern Italy in the late 20th century.",
+   "Its layers are made of ladyfinger biscuits dipped in coffee.",
+   "The coffee-flavored Italian layered dessert."
+  ]
+ },
+ {
+  "a": "The Calculator",
+  "al": [
+   "calculator",
+   "pocket calculator"
+  ],
+  "m": [
+   "calculater",
+   "calcualtor"
+  ],
+  "c": [
+   "Texas Instruments built the first handheld electronic one in 1967, a prototype called 'Cal Tech'.",
+   "Blaise Pascal built a mechanical one at age 19 to help his tax-collector father.",
+   "Texas Instruments helped make handheld ones affordable in the 1970s.",
+   "Typing 0.7734 and turning it upside down spells a greeting.",
+   "The device used to add, subtract, multiply and divide."
+  ]
+ },
+ {
+  "a": "Water Polo",
+  "al": [],
+  "m": [
+   "waterpolo",
+   "water pollo"
+  ],
+  "c": [
+   "Its ball has a grippy surface so players can hold it in one hand.",
+   "It's been at every Olympics since 1900, making it one of the oldest Olympic team sports.",
+   "Players can't touch the bottom of the pool.",
+   "Each player wears a numbered cap with ear guards.",
+   "A team sport like handball, played in a swimming pool."
+  ]
+ },
+ {
+  "a": "Toucan",
+  "al": [
+   "toucans"
+  ],
+  "m": [
+   "tucan",
+   "toocan"
+  ],
+  "c": [
+   "It sleeps with its bill tucked under its wing and its tail folded over its head.",
+   "Its huge bill helps it shed heat, like a radiator.",
+   "Despite its size, its beak is light because it's mostly hollow.",
+   "It tosses fruit into the air and catches it to swallow.",
+   "A tropical bird with an enormous, colorful bill."
+  ]
+ },
+ {
+  "a": "Pasta Carbonara",
+  "al": [
+   "carbonara",
+   "spaghetti carbonara"
+  ],
+  "m": [
+   "carbonarra"
+  ],
+  "c": [
+   "The first known printed recipes for it appeared in the early 1950s.",
+   "Many food historians think it was created in mid-20th-century Rome.",
+   "Traditional recipes in Rome use guanciale, cured pork cheek.",
+   "No cream goes into the classic version; eggs make it silky.",
+   "A Roman pasta with egg, cheese, cured pork and pepper."
+  ]
+ },
+ {
+  "a": "Mount Kosciuszko",
+  "al": [
+   "kosciuszko",
+   "mount kosciusko"
+  ],
+  "m": [
+   "mount koskiusko"
+  ],
+  "c": [
+   "Polish explorer Paweł Strzelecki named it in 1840.",
+   "It's named after a Polish-Lithuanian hero of the American Revolution.",
+   "It's one of the easiest of the 'Seven Summits' to climb, with a walking track to the top.",
+   "It stands about 2,228 meters tall.",
+   "The highest mountain on the Australian mainland."
+  ]
+ },
+ {
+  "a": "Pinball",
+  "al": [
+   "pinball machine"
+  ],
+  "m": [
+   "pin ball"
+  ],
+  "c": [
+   "Early versions had no flippers; they were added in 1947.",
+   "New York City banned it from 1942 to 1976, calling it a form of gambling.",
+   "In 1976 a player helped overturn a city ban by calling his shot to prove it was skill, not luck.",
+   "Its levers that hit the ball are called flippers.",
+   "The arcade game where you keep a steel ball in play with flippers."
+  ]
+ },
+ {
+  "a": "Jaguar",
+  "al": [
+   "jaguars"
+  ],
+  "m": [
+   "jagaur",
+   "jaguer"
+  ],
+  "c": [
+   "It's the only member of the big-cat genus Panthera native to the Americas.",
+   "It has the strongest bite of any big cat for its size, strong enough to crack turtle shells.",
+   "Unlike most cats, it enjoys swimming and hunts caimans.",
+   "Its rosette spots usually have small dots inside them, unlike a leopard's.",
+   "A powerful spotted big cat of the rainforests of Central and South America."
+  ]
+ },
+ {
+  "a": "Gumbo",
+  "al": [],
+  "m": [
+   "gumboh"
+  ],
+  "c": [
+   "Louisiana made it the official state cuisine in 2004.",
+   "Its name may come from a West African word for okra.",
+   "It usually starts with a roux cooked until it's dark brown.",
+   "Celery, onion and bell pepper form its 'holy trinity' base.",
+   "A thick stew from New Orleans with seafood or sausage."
+  ]
+ },
+ {
+  "a": "The Trampoline",
+  "al": [
+   "trampoline"
+  ],
+  "m": [
+   "trampaline",
+   "tramploine"
+  ],
+  "c": [
+   "Astronauts trained on it to practice body control.",
+   "It was invented in the 1930s by a college gymnast in Iowa, inspired by circus nets.",
+   "Its name came from the Spanish word for diving board.",
+   "It became an Olympic sport in 2000.",
+   "A bouncy mat stretched on springs for jumping."
+  ]
+ },
+ {
+  "a": "Seal",
+  "al": [
+   "seals",
+   "harbor seal"
+  ],
+  "m": [
+   "seel"
+  ],
+  "c": [
+   "The elephant kind can dive more than 1,500 meters deep.",
+   "It can sleep underwater, surfacing to breathe without fully waking up.",
+   "Unlike sea lions, it has no visible ear flaps.",
+   "On land it wriggles on its belly instead of walking.",
+   "A sleek, whiskered marine mammal that barks and basks on rocks."
+  ]
+ },
+ {
+  "a": "Baklava",
+  "al": [
+   "baclava"
+  ],
+  "m": [
+   "baklawa",
+   "baklavah"
+  ],
+  "c": [
+   "Greece and Turkey both claim it as a national dessert.",
+   "Its modern form was perfected in the kitchens of Istanbul's Topkapı Palace.",
+   "It's made with dozens of paper-thin sheets of phyllo dough.",
+   "Pistachios or walnuts fill its layers.",
+   "A sweet, flaky, nutty pastry from Turkey and the Middle East."
+  ]
+ },
+ {
+  "a": "Archery",
+  "al": [],
+  "m": [
+   "archary",
+   "archerry"
+  ],
+  "c": [
+   "Medieval English kings required men to practice it on Sundays.",
+   "South Korea's women's team won every Olympic team gold from 1988 to 2024.",
+   "Its target's gold center is worth 10 points.",
+   "Robin Hood is its most famous fictional hero.",
+   "The sport of shooting arrows at a target with a bow."
+  ]
+ },
+ {
+  "a": "Red Panda",
+  "al": [
+   "red pandas",
+   "lesser panda"
+  ],
+  "m": [
+   "red pander"
+  ],
+  "c": [
+   "A web browser's name is a nickname for it.",
+   "It was named a 'panda' decades before the far more famous animal that shares the name.",
+   "It wraps its long, ringed tail around itself like a blanket in the cold.",
+   "It mostly eats bamboo, like its black-and-white namesake, but isn't closely related.",
+   "A small, reddish-brown tree animal with a fluffy striped tail."
+  ]
+ },
+ {
+  "a": "Clam Chowder",
+  "al": [
+   "chowder",
+   "new england clam chowder"
+  ],
+  "m": [
+   "clam chowdar",
+   "clam chouder"
+  ],
+  "c": [
+   "Herman Melville devoted a chapter of Moby-Dick to it.",
+   "Maine once had a bill proposed to ban adding tomatoes to it.",
+   "In San Francisco it's famously served inside a sourdough bread bowl.",
+   "Its New England version is creamy and white.",
+   "A thick soup made with clams and potatoes."
+  ]
+ },
+ {
+  "a": "Magnifying Glass",
+  "al": [
+   "magnifier",
+   "hand lens"
+  ],
+  "m": [
+   "magnafying glass",
+   "magnifing glass"
+  ],
+  "c": [
+   "Ancient Romans noticed that water-filled glass globes made small text look bigger.",
+   "Roger Bacon described using a lens to make letters look bigger in the 1260s.",
+   "Sherlock Holmes is rarely drawn without one.",
+   "On a sunny day it can focus light enough to start a fire.",
+   "A handheld lens that makes small things look bigger."
+  ]
+ },
+ {
+  "a": "Curling",
+  "al": [],
+  "m": [
+   "curlling"
+  ],
+  "c": [
+   "Its oldest known stone, from Scotland, is dated 1511.",
+   "Its granite stones come mostly from a single island off Scotland, Ailsa Craig.",
+   "Players sweep the ice to make the stone travel farther and straighter.",
+   "The target is called the house.",
+   "A winter sport of sliding stones toward a target on ice."
+  ]
+ },
+ {
+  "a": "Llama",
+  "al": [
+   "llamas"
+  ],
+  "m": [
+   "lama",
+   "lamma"
+  ],
+  "c": [
+   "It can carry about a quarter of its body weight on long treks.",
+   "It spits mostly at its own kind, usually in squabbles over food or rank.",
+   "Its wool is lanolin-free, so it's easier on people with allergies.",
+   "Farmers use it as a guard animal for sheep.",
+   "A fluffy, long-necked South American pack animal."
+  ]
+ },
+ {
+  "a": "Cheesecake",
+  "al": [
+   "cheese cake"
+  ],
+  "m": [
+   "cheescake",
+   "cheezecake"
+  ],
+  "c": [
+   "The famous cream cheese brand named after Philadelphia was actually first made in New York.",
+   "Cato the Elder wrote down a recipe for an early Roman version, called libum.",
+   "New York's style is famously dense and rich, made with cream cheese.",
+   "It usually sits on a crust of crushed graham crackers or biscuits.",
+   "A creamy dessert made from soft cheese on a crumbly crust."
+  ]
+ },
+ {
+  "a": "The Stapler",
+  "al": [
+   "stapler"
+  ],
+  "m": [
+   "stappler",
+   "staplar"
+  ],
+  "c": [
+   "George McGill patented a device for fastening papers with brass fasteners in 1879.",
+   "Before it caught on, papers were fastened with ribbon, string or straight pins.",
+   "Swingline's red model became famous from the movie Office Space.",
+   "Opening it up turns it into a tacker for posters.",
+   "The office tool that clips papers together with metal fasteners."
+  ]
+ },
+ {
+  "a": "Snowboarding",
+  "al": [
+   "snowboard"
+  ],
+  "m": [
+   "snow boarding"
+  ],
+  "c": [
+   "Many ski resorts banned it until the 1980s and 1990s.",
+   "An early version, the 'Snurfer', was created in 1965 by tying two skis together.",
+   "Shaun White won three Olympic golds in its halfpipe event.",
+   "It debuted at the Winter Olympics in 1998.",
+   "Riding down snowy slopes on a single wide board."
+  ]
+ },
+ {
+  "a": "Manatee",
+  "al": [
+   "manatees",
+   "sea cow",
+   "sea cows"
+  ],
+  "m": [
+   "manitee",
+   "manatie"
+  ],
+  "c": [
+   "It can't survive long in water colder than about 20 °C.",
+   "Sailors long ago may have mistaken it for a mermaid.",
+   "Its closest living relatives are elephants.",
+   "It replaces its teeth throughout its life, like a conveyor belt.",
+   "A gentle, slow-moving marine mammal of Florida's waters."
+  ]
+ },
+ {
+  "a": "Paella",
+  "al": [],
+  "m": [
+   "paeya",
+   "pialla"
+  ],
+  "c": [
+   "Valencia once cooked one big enough to feed about 100,000 people.",
+   "It comes from Valencia, where the original version uses rabbit and chicken.",
+   "Its name refers to the wide, shallow pan it's cooked in.",
+   "The crispy rice at the bottom is prized and called socarrat.",
+   "Spain's famous rice dish, often with seafood."
+  ]
+ },
+ {
+  "a": "The Hula Hoop",
+  "al": [
+   "hula hoop",
+   "hula-hoop",
+   "hoop"
+  ],
+  "m": [
+   "hula hop"
+  ],
+  "c": [
+   "Its sales collapsed almost as fast as they rose, within months in 1958.",
+   "About 25 million were sold in the first four months after its 1958 launch.",
+   "Its name comes from the Hawaiian dance that the hip motion resembles.",
+   "Wham-O, the company behind the Frisbee, popularized it.",
+   "A big plastic ring you twirl around your waist."
+  ]
+ }
+]

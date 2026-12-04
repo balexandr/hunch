@@ -3,7 +3,7 @@ import { fetchTodayBoard, submitScore, wouldQualify, findMyRow, LEADERBOARD_SIZE
 import { IconClose, IconTrophy } from './Icons';
 import styles from './LeaderboardPanel.module.css';
 
-const GAME_ID = 'zero-in';
+const GAME_ID = 'hunch';
 
 // pendingScore is null when opened just to browse ("view leaderboard" in
 // the header); it's { score, tiebreak, scoreDisplay } when opened right

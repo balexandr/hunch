@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 
-const STATS_KEY = 'zeroin-stats';
+const STATS_KEY = 'hunch-stats';
 
 function getDefaultStats() {
   return {

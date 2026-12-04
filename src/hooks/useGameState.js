@@ -1,7 +1,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import puzzles from '../data/puzzles.json';
 
-const STORAGE_KEY = 'zeroin-game-state';
+const STORAGE_KEY = 'hunch-game-state';
 const EPOCH = '2026-06-22';
 const MAX_CLUES = 5;
 const MAX_GUESSES = 5;
@@ -139,7 +139,7 @@ export function useGameState() {
       if (guesses[i].skipped) return '⬛';
       return guesses[i].correct ? '🟩' : '🟥';
     }).join('');
-    return `Zero In #${puzzleNumber} ${guessDisplay}\n${squares}`;
+    return `Hunch #${puzzleNumber} ${guessDisplay}\n${squares}`;
   }, [puzzle, guesses, gameStatus, puzzleNumber]);
 
   return {

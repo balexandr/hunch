@@ -1,0 +1,565 @@
+[
+ {
+  "a": "The Beatles",
+  "al": [
+   "beatles",
+   "the fab four",
+   "fab four"
+  ],
+  "m": [
+   "the beetles",
+   "beetles"
+  ],
+  "c": [
+   "Before settling on their famous name, they performed as the Quarrymen.",
+   "A record label executive turned them down in 1962, saying guitar groups were on the way out.",
+   "Their final public performance was an impromptu concert on a London rooftop in 1969.",
+   "They hold the record for most number-one hits on the US Billboard Hot 100.",
+   "The band from Liverpool: John, Paul, George and Ringo."
+  ]
+ },
+ {
+  "a": "Pumpkin",
+  "al": [
+   "pumpkins"
+  ],
+  "m": [
+   "pumkin",
+   "pumpkim"
+  ],
+  "c": [
+   "Its name comes from the Greek 'pepon', meaning large melon.",
+   "Giant ones have been grown weighing more than 1,200 kilograms.",
+   "Botanically it's a fruit, and a type of winter squash.",
+   "Its seeds, roasted, are called pepitas.",
+   "The big orange gourd carved into jack-o'-lanterns at Halloween."
+  ]
+ },
+ {
+  "a": "Slinky",
+  "al": [
+   "slinkies"
+  ],
+  "m": [
+   "slinkey",
+   "slinkie"
+  ],
+  "c": [
+   "It became the official state toy of Pennsylvania in 2001.",
+   "Its inventor, a naval engineer, got the idea when a spring fell off a shelf and kept moving.",
+   "Each one is made from about 25 meters of flat wire.",
+   "Soldiers in Vietnam used them as makeshift radio antennas.",
+   "A spring toy that flips down stairs."
+  ]
+ },
+ {
+  "a": "Hammock",
+  "al": [
+   "hammocks"
+  ],
+  "m": [
+   "hamock",
+   "hammoc"
+  ],
+  "c": [
+   "Its name comes from a Taíno word from the Caribbean.",
+   "Christopher Columbus's crew brought the idea back to Europe from the Caribbean.",
+   "Sailors slept in them for centuries because they swing with the motion of the ship.",
+   "Lying in it diagonally is the trick to lying flatter.",
+   "A swinging bed of fabric or netting hung between two supports."
+  ]
+ },
+ {
+  "a": "Blue Whale",
+  "al": [
+   "blue whales"
+  ],
+  "m": [
+   "blew whale"
+  ],
+  "c": [
+   "Its tongue alone can weigh as much as an elephant.",
+   "Its heart is roughly the size of a small car.",
+   "Its calls are among the loudest sounds made by any animal.",
+   "Despite its size, it eats tiny shrimp-like krill, tons a day.",
+   "The largest animal ever known to have lived."
+  ]
+ },
+ {
+  "a": "Ketchup",
+  "al": [
+   "catsup",
+   "tomato ketchup"
+  ],
+  "m": [
+   "ketchap",
+   "kechup"
+  ],
+  "c": [
+   "Early versions were made from mushrooms, walnuts or oysters, not tomatoes.",
+   "Its name likely comes from a fermented fish sauce from Southeast Asia.",
+   "In the 1830s it was sold in the US as a medicine.",
+   "Tapping the '57' on a classic glass bottle helps it flow.",
+   "The sweet red tomato sauce squeezed onto burgers."
+  ]
+ },
+ {
+  "a": "The Guitar",
+  "al": [
+   "guitar",
+   "acoustic guitar",
+   "electric guitar"
+  ],
+  "m": [
+   "gitar",
+   "guittar"
+  ],
+  "c": [
+   "Its six-string form became standard in Spain in the late 1700s.",
+   "Jimi Hendrix famously set one on fire on stage in 1967.",
+   "Most have six strings, tuned E, A, D, G, B, E.",
+   "Its electric version needs an amplifier to be heard properly.",
+   "The stringed instrument at the heart of rock and folk music."
+  ]
+ },
+ {
+  "a": "The Arc de Triomphe",
+  "al": [
+   "arc de triomphe",
+   "arc de triomphe de l etoile"
+  ],
+  "m": [
+   "arc de triumph",
+   "ark de triomphe"
+  ],
+  "c": [
+   "The names of hundreds of French generals are carved on its inner walls.",
+   "Napoleon ordered it in 1806, but it wasn't finished until 1836, long after his fall.",
+   "A pilot once flew a small plane through it in 1919.",
+   "France's Tomb of the Unknown Soldier lies beneath it, with an eternal flame.",
+   "The massive triumphal arch at the top of the Champs-Élysées in Paris."
+  ]
+ },
+ {
+  "a": "Ping Pong",
+  "al": [
+   "table tennis",
+   "pingpong",
+   "ping-pong"
+  ],
+  "m": [
+   "ping pang"
+  ],
+  "c": [
+   "Its ball weighs about 2.7 grams.",
+   "Its name was once a trademark owned by a British games company.",
+   "In 1971, a US team's visit to China helped thaw relations between the countries.",
+   "China has dominated it at the Olympics for decades.",
+   "A fast game hitting a light ball across a small table net."
+  ]
+ },
+ {
+  "a": "Raccoon",
+  "al": [
+   "raccoons",
+   "racoon"
+  ],
+  "m": [
+   "rackoon",
+   "raccon"
+  ],
+  "c": [
+   "Studies show it can remember how to solve a task for up to three years.",
+   "It often appears to 'wash' its food, which actually helps its sensitive paws feel it.",
+   "Its front paws have so many nerve endings they work almost like hands.",
+   "It has thrived in cities like Toronto, which locals jokingly call its capital.",
+   "A masked, ring-tailed animal famous for raiding trash cans."
+  ]
+ },
+ {
+  "a": "Cotton Candy",
+  "al": [
+   "candy floss",
+   "fairy floss",
+   "candyfloss"
+  ],
+  "m": [
+   "coton candy",
+   "cotton candie"
+  ],
+  "c": [
+   "In France, it's called 'papa's beard'.",
+   "A dentist helped invent the machine that makes it.",
+   "It was a hit at the 1904 St. Louis World's Fair under a dreamier name.",
+   "It's mostly air; a big serving contains only about an ounce of sugar.",
+   "The fluffy pink or blue sugar treat at fairs."
+  ]
+ },
+ {
+  "a": "Glasses",
+  "al": [
+   "eyeglasses",
+   "spectacles",
+   "specs"
+  ],
+  "m": [
+   "glases",
+   "glassess"
+  ],
+  "c": [
+   "Medieval monks used 'reading stones', polished glass domes, before these existed.",
+   "Italy is credited with the first wearable ones, around the late 1200s.",
+   "Benjamin Franklin invented a split-lens version for seeing near and far.",
+   "The arms that rest on your ears are called temples.",
+   "Lenses in frames worn on your face to help you see."
+  ]
+ },
+ {
+  "a": "Badminton",
+  "al": [],
+  "m": [
+   "badmington",
+   "badmitton"
+  ],
+  "c": [
+   "Indonesia and China have won most of its Olympic gold medals.",
+   "It's named after an English country house where it was played in the 1800s.",
+   "Its shuttlecock can be smashed at over 400 km/h, the fastest of any racket sport.",
+   "Traditional shuttlecocks use 16 goose feathers.",
+   "A racket sport with a feathered shuttlecock and a high net."
+  ]
+ },
+ {
+  "a": "Parrot",
+  "al": [
+   "parrots"
+  ],
+  "m": [
+   "parot",
+   "perrot"
+  ],
+  "c": [
+   "The kakapo, a flightless one from New Zealand, is the heaviest of its kind.",
+   "Some kinds can live more than 80 years, outliving their owners.",
+   "An African grey named Alex learned over 100 words and could identify colors and shapes.",
+   "Its feet have two toes forward and two backward.",
+   "A colorful bird that can mimic human speech."
+  ]
+ },
+ {
+  "a": "Nachos",
+  "al": [
+   "nacho"
+  ],
+  "m": [
+   "natchos",
+   "nachoes"
+  ],
+  "c": [
+   "Piedras Negras, Mexico, holds an international festival for them each October.",
+   "They're named after a restaurant maître d' named Ignacio Anaya, who invented them in 1943.",
+   "He made the first plate for American visitors near the US-Mexico border.",
+   "Melted cheese and jalapeños were the original toppings.",
+   "Tortilla chips piled with melted cheese and toppings."
+  ]
+ },
+ {
+  "a": "Mount Denali",
+  "al": [
+   "denali",
+   "mount mckinley",
+   "mckinley"
+  ],
+  "m": [
+   "denalli"
+  ],
+  "c": [
+   "Its official US federal name has been changed twice since 2015.",
+   "Measured from base to peak, it's taller than Everest.",
+   "Its name comes from the Koyukon Athabascan word for 'the high one'.",
+   "It's so far north that climbers face some of the coldest conditions of any big peak.",
+   "North America's tallest mountain."
+  ]
+ },
+ {
+  "a": "Tornado",
+  "al": [
+   "tornadoes",
+   "twister",
+   "tornados"
+  ],
+  "m": [
+   "tornadoe"
+  ],
+  "c": [
+   "The fastest winds ever measured near the ground, about 480 km/h, were in one in Oklahoma in 1999.",
+   "The US has more of them each year than any other country.",
+   "A region from Texas to the Dakotas is nicknamed 'Alley' because of them.",
+   "They're rated on the Enhanced Fujita scale from EF0 to EF5.",
+   "A violently spinning column of air reaching down from a storm."
+  ]
+ },
+ {
+  "a": "Pirate",
+  "al": [
+   "pirates",
+   "buccaneer"
+  ],
+  "m": [
+   "pirat",
+   "pyrate"
+  ],
+  "c": [
+   "Treasure was rarely buried; most of it was spent quickly.",
+   "Most never actually made anyone walk the plank, historians say.",
+   "Blackbeard tied slow-burning fuses into his beard to look terrifying.",
+   "Their flag, the Jolly Roger, often showed a skull and crossbones.",
+   "A sea robber with a ship, a parrot and buried treasure."
+  ]
+ },
+ {
+  "a": "Mango",
+  "al": [
+   "mangoes",
+   "mangos"
+  ],
+  "m": [
+   "mangoe",
+   "mengo"
+  ],
+  "c": [
+   "Its tree can keep producing fruit for more than a century.",
+   "It's the national fruit of India, Pakistan and the Philippines.",
+   "It's related to cashews and poison ivy.",
+   "India grows more of it than any other country.",
+   "A sweet, juicy tropical fruit with orange flesh."
+  ]
+ },
+ {
+  "a": "Frisbee",
+  "al": [
+   "flying disc",
+   "frisbees"
+  ],
+  "m": [
+   "frisby",
+   "frizbee"
+  ],
+  "c": [
+   "The US Navy once spent nearly $400,000 studying one, hoping to use the design for flares.",
+   "College students first played with empty pie tins from the Frisbie Baking Company.",
+   "The designer of its modern version had his ashes molded into some of them.",
+   "'Ultimate' is a team sport played with one.",
+   "A plastic disc you throw back and forth at the beach."
+  ]
+ },
+ {
+  "a": "Tiger",
+  "al": [
+   "tigers"
+  ],
+  "m": [
+   "tyger"
+  ],
+  "c": [
+   "Its night vision is about six times better than a human's.",
+   "Its skin is striped too, not just its fur.",
+   "Unlike most cats, it loves water and is a strong swimmer.",
+   "Each one's stripe pattern is unique.",
+   "A striped big cat from Asia, orange with black stripes."
+  ]
+ },
+ {
+  "a": "Popsicle",
+  "al": [
+   "ice pop",
+   "ice lolly",
+   "popsicles"
+  ],
+  "m": [
+   "popsickle",
+   "popcicle"
+  ],
+  "c": [
+   "Its inventor first called it the 'Epsicle'.",
+   "An 11-year-old in 1905 accidentally invented it by leaving a drink with a stirring stick outside overnight.",
+   "In Britain it goes by a different name: an ice ____.",
+   "Its brand name blends 'pop' with 'icicle'.",
+   "A frozen treat on a stick."
+  ]
+ },
+ {
+  "a": "Sundial",
+  "al": [
+   "sun dial",
+   "sundials"
+  ],
+  "m": [
+   "sundile"
+  ],
+  "c": [
+   "Many old ones carry Latin mottos about time passing.",
+   "Ancient Egyptians used tall obelisks as giant versions.",
+   "Its pointer is called a gnomon.",
+   "It has to be tilted to match its location's latitude to be accurate.",
+   "An ancient clock that tells time with a shadow."
+  ]
+ },
+ {
+  "a": "Rugby",
+  "al": [
+   "rugby union",
+   "rugby football"
+  ],
+  "m": [
+   "rugbee",
+   "ruggby"
+  ],
+  "c": [
+   "It takes its name from an English town and its famous boarding school.",
+   "Tradition says it began when an English schoolboy picked up the ball during a soccer game in 1823.",
+   "Its World Cup trophy is named after William Webb Ellis.",
+   "New Zealand's team performs a haka before matches.",
+   "A rough contact sport with an oval ball and scrums."
+  ]
+ },
+ {
+  "a": "Snail",
+  "al": [
+   "snails"
+  ],
+  "m": [
+   "snale"
+  ],
+  "c": [
+   "Each one has both male and female reproductive parts.",
+   "Some can sleep for up to three years when the weather is too dry.",
+   "Its tongue, called a radula, has thousands of tiny teeth.",
+   "It leaves a trail of slime that helps it glide.",
+   "A slow garden creature that carries its spiral shell on its back."
+  ]
+ },
+ {
+  "a": "The Crayon",
+  "al": [
+   "crayon",
+   "crayons",
+   "crayola"
+  ],
+  "m": [
+   "craon",
+   "creyon"
+  ],
+  "c": [
+   "A factory in Easton, Pennsylvania, makes about 3 billion of them a year.",
+   "The smell of it is one of the most recognizable scents to American adults, a Yale study found.",
+   "Crayola's first box, in 1903, had eight colors and cost a nickel.",
+   "Wax and pigment are its two main ingredients.",
+   "A colored wax stick for drawing and coloring books."
+  ]
+ },
+ {
+  "a": "Skiing",
+  "al": [
+   "ski"
+  ],
+  "m": [
+   "skying",
+   "skeeing"
+  ],
+  "c": [
+   "Its name comes from an Old Norse word meaning a split piece of wood.",
+   "Cave paintings in Norway show people doing it thousands of years ago.",
+   "Norway has won more Winter Olympic medals in it than any other country.",
+   "Its slopes are rated green, blue and black, or similar.",
+   "Gliding down snowy mountains on two long boards."
+  ]
+ },
+ {
+  "a": "Honeycomb",
+  "al": [
+   "honey comb",
+   "comb"
+  ],
+  "m": [
+   "honycomb"
+  ],
+  "c": [
+   "Its cells tilt slightly upward so their contents don't drip out.",
+   "Mathematicians proved its shape uses the least material to divide space into equal cells.",
+   "It's made of wax produced by glands on worker bees.",
+   "Each cell is a six-sided hexagon.",
+   "The waxy six-sided cells bees build to store honey."
+  ]
+ },
+ {
+  "a": "Penny-Farthing",
+  "al": [
+   "penny farthing",
+   "high wheeler",
+   "ordinary bicycle"
+  ],
+  "m": [
+   "penny-fathing"
+  ],
+  "c": [
+   "Thomas Stevens rode one across the United States and around the world in the 1880s.",
+   "Its name compares its two wheels to a large and a small British coin.",
+   "Riders sat so high that falling forward over the handlebars was a real danger.",
+   "It was popular in the 1870s and 1880s.",
+   "The old-fashioned bicycle with a huge front wheel and a tiny back one."
+  ]
+ },
+ {
+  "a": "Alligator",
+  "al": [
+   "alligators",
+   "gator"
+  ],
+  "m": [
+   "aligator",
+   "alligater"
+  ],
+  "c": [
+   "China has its own small, critically endangered kind, found along the Yangtze River.",
+   "The temperature of its nest decides whether hatchlings are male or female.",
+   "It can go through thousands of teeth in its lifetime.",
+   "Florida and Louisiana are home to more than a million each.",
+   "A big reptile of Florida swamps; one is a university mascot."
+  ]
+ },
+ {
+  "a": "Ramen",
+  "al": [
+   "ramen noodles"
+  ],
+  "m": [
+   "ramon",
+   "raman"
+  ],
+  "c": [
+   "A museum in Osaka is devoted to its instant version.",
+   "Instant versions were invented in Japan in 1958 by Momofuku Ando.",
+   "A museum in Yokohama is dedicated entirely to it.",
+   "Tonkotsu is a rich style made with pork-bone broth.",
+   "Japanese noodle soup slurped from a deep bowl."
+  ]
+ },
+ {
+  "a": "The Bermuda Triangle",
+  "al": [
+   "bermuda triangle",
+   "devils triangle"
+  ],
+  "m": [
+   "bermuda triange"
+  ],
+  "c": [
+   "Its name was coined by a writer in a 1964 magazine article.",
+   "Studies have found ships and planes don't vanish there more often than in other busy areas.",
+   "Flight 19, five Navy bombers, disappeared near it in 1945.",
+   "Its corners are usually given as Miami, Puerto Rico and an island in the Atlantic.",
+   "A patch of ocean famous for mysterious disappearances."
+  ]
+ }
+]

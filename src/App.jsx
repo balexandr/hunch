@@ -45,7 +45,7 @@ export default function App() {
   const Logo = () => (
     <h1 className={styles.title}>
       <GameLogo />
-      <span className={styles.titleText}>Zero In</span>
+      <span className={styles.titleText}>Hunch</span>
     </h1>
   );
 
@@ -80,7 +80,7 @@ export default function App() {
   useEffect(() => {
     if (gameStatus === 'won' || gameStatus === 'lost') {
       recordGame(dateKey, gameStatus === 'won', winClue || maxClues);
-      recordTodayShare('zeroin', dateKey, generateShareText());
+      recordTodayShare('hunch', dateKey, generateShareText());
     }
   }, [gameStatus]);
 
@@ -91,9 +91,9 @@ export default function App() {
     if (gameStatus !== 'won') return;
     const t = setTimeout(() => {
       const pending = toLeaderboardScore(winClue, elapsedSecondsAtWin);
-      fetchTodayBoard('zero-in', dateKey).then((board) => {
+      fetchTodayBoard('hunch', dateKey).then((board) => {
         if (!board.config) return;
-        if (findMyRow('zero-in', board.rows)) return;
+        if (findMyRow('hunch', board.rows)) return;
         if (wouldQualify(pending.score, board.rows, board.config)) {
           setShowLeaderboard(true);
         }
@@ -121,21 +121,11 @@ export default function App() {
 
   return (
     <div className={styles.app}>
-      <div className={styles.radarBg} aria-hidden>
-        <div className={styles.ring} />
-        <div className={styles.ring} />
-        <div className={styles.ring} />
-        <div className={styles.ring} />
-        <div className={styles.sweep} />
-      </div>
-      <div className={styles.vignette} aria-hidden />
-      <div className={styles.scanlines} aria-hidden />
-
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.headerLeft}>
             <Logo />
-            <div className={styles.subtitle}>daily intel briefing</div>
+            <div className={styles.subtitle}>five clues, one answer</div>
           </div>
           <div className={styles.headerActions}>
             <button className={styles.iconBtn} onClick={() => setShowLeaderboard(true)} aria-label="Leaderboard">
@@ -156,14 +146,12 @@ export default function App() {
       <main className={styles.main}>
         {!puzzle ? (
           <div className={styles.noPuzzle}>
-            no intel available today<br />check back tomorrow
+            No puzzle today.<br />Check back tomorrow!
           </div>
         ) : (
           <>
             <div className={styles.puzzleInfo}>
-              <span>briefing</span>
-              <span className={styles.dot} />
-              <span className={styles.puzzleNum}>#{puzzleNumber}</span>
+              <span className={styles.puzzleNum}>Puzzle #{puzzleNumber}</span>
               <span className={styles.dot} />
               <span>{dateKey}</span>
             </div>
@@ -197,7 +185,7 @@ export default function App() {
                 {guesses.map((g, i) => (
                   <div key={i} className={`${styles.guessRow} ${g.correct ? styles.guessCorrect : g.skipped ? styles.guessSkipped : styles.guessWrong}`}>
                     <span className={styles.guessIcon}>{g.correct ? <IconCheckmark size={13} /> : g.skipped ? <IconDash size={13} /> : <IconXSmall size={13} />}</span>
-                    <span>{g.skipped ? 'skipped' : g.text}</span>
+                    <span>{g.skipped ? 'Skipped' : g.text}</span>
                   </div>
                 ))}
               </div>
@@ -211,7 +199,7 @@ export default function App() {
                     className={`${styles.input} ${shaking ? styles.shaking : ''}`}
                     value={input}
                     onChange={e => setInput(e.target.value)}
-                    placeholder="identify the target…"
+                    placeholder="Type your guess…"
                     autoComplete="off"
                     autoCorrect="off"
                     spellCheck="false"
@@ -222,7 +210,7 @@ export default function App() {
                     className={styles.submitBtn}
                     disabled={!input.trim()}
                   >
-                    zero in
+                    Guess
                   </button>
                 </form>
                 <button
@@ -230,7 +218,7 @@ export default function App() {
                   className={styles.skipBtn}
                   onClick={() => { skipGuess(); setInput(''); inputRef.current?.focus(); }}
                 >
-                  skip, reveal next clue
+                  Skip, show the next clue
                 </button>
               </div>
             )}

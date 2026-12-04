@@ -1,97 +1,75 @@
 .card {
   position: relative;
-  border: 1px solid var(--border);
-  border-left: 2px solid rgba(201, 162, 39, 0.12);
-  border-radius: var(--radius);
-  background: var(--surface);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.04),
-    0 2px 6px rgba(0, 0, 0, 0.3);
-  padding: 14px 16px 14px 44px;
-  animation: fadeInUp 0.35s ease both;
-  overflow: hidden;
+  border-radius: 6px;
+  box-shadow: var(--shadow-card);
 }
 
-/* Hover left-to-right amber sweep */
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, var(--amber-dim) 0%, transparent 55%);
-  opacity: 0;
-  transition: opacity 0.2s;
+/* Revealed: a ruled index card with a red top rule */
+.face {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px 15px 14px;
+  background:
+    linear-gradient(var(--rule-red), var(--rule-red)) top / 100% 3px no-repeat,
+    repeating-linear-gradient(transparent 0 25px, var(--rule-blue) 25px 26px) 0 11px,
+    var(--surface);
+  animation: fadeIn 0.3s ease;
 }
 
-.card:hover::before {
-  opacity: 1;
-}
-
-.number {
-  position: absolute;
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: 11px;
+.badge {
+  flex-shrink: 0;
+  min-width: 22px;
+  font-family: var(--font-round);
   font-weight: 600;
-  color: var(--amber);
-  letter-spacing: 0.04em;
-  user-select: none;
+  font-size: 1rem;
+  line-height: 26px;
+  color: var(--rule-red);
 }
 
 .text {
-  font-family: var(--font-mono);
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.5;
+  font-size: 0.95rem;
+  line-height: 26px;
+  font-weight: 500;
   color: var(--text);
-  letter-spacing: 0.01em;
 }
 
-/* ── Revealed card ────────────────────────────── */
-.card:not(.locked) {
-  border-left: 2px solid rgba(201, 162, 39, 0.45);
-  background-color: var(--surface);
-  background-image: repeating-linear-gradient(
-    0deg,
-    transparent 0px,
-    transparent 3px,
-    rgba(0, 0, 0, 0.05) 3px,
-    rgba(0, 0, 0, 0.05) 4px
-  );
+/* Face down: plain card stock */
+.back {
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  background: var(--card-stock);
+  box-shadow: inset 0 0 0 1px rgba(29, 34, 38, 0.06), 0 1px 2px rgba(29, 34, 38, 0.06);
+  color: #8f8a80;
 }
 
-/* ── Locked / classified card ─────────────────── */
-.locked {
-  border-left: 2px solid rgba(201, 162, 39, 0.06);
-  border-color: rgba(201, 162, 39, 0.06);
-  background-color: rgba(13, 17, 23, 0.5);
-  /* Diagonal faint stripes — classified document feel */
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0px,
-    transparent 10px,
-    rgba(201, 162, 39, 0.025) 10px,
-    rgba(201, 162, 39, 0.025) 11px
-  );
-  /* Pressed-in look, like a sealed folder rather than an open page */
-  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35);
+.backNum {
+  font-family: var(--font-round);
+  font-weight: 600;
+  font-size: 1rem;
 }
 
-.locked .number {
-  color: var(--text-muted);
+.backMark {
+  font-family: var(--font-round);
+  font-weight: 600;
+  font-size: 1.3rem;
+  opacity: 0.7;
 }
 
-.locked .text {
-  color: var(--text-muted);
-  font-size: 13px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+/* Newly revealed: flips over like a card being turned */
+.flip {
+  animation: flip 0.5s cubic-bezier(0.3, 1.2, 0.5, 1);
 }
 
-/* ── Just-revealed card ───────────────────────── */
-.new {
-  border-color: var(--amber);
-  border-left: 3px solid var(--amber);
-  box-shadow: 0 0 16px var(--amber-glow), inset 0 0 24px rgba(201, 162, 39, 0.04);
+@keyframes flip {
+  0%   { transform: perspective(700px) rotateX(-90deg); opacity: 0.4; }
+  60%  { transform: perspective(700px) rotateX(8deg); opacity: 1; }
+  100% { transform: perspective(700px) rotateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip, .face { animation: none; }
 }
