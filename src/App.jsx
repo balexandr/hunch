@@ -13,6 +13,7 @@ import { recordTodayShare, getCompletedTodayCount, shareAllCompleted, TOTAL_GAME
 import { toLeaderboardScore } from './utils/leaderboardScore';
 import { fetchTodayBoard, findMyRow, wouldQualify } from './utils/leaderboard';
 import { IconCheckmark, IconShare, IconXSmall, IconDash, IconLeaderboard } from './components/Icons';
+import { recordHistory } from './lib/history';
 
 export default function App() {
   const {
@@ -81,6 +82,7 @@ export default function App() {
     if (gameStatus === 'won' || gameStatus === 'lost') {
       recordGame(dateKey, gameStatus === 'won', winClue || maxClues);
       recordTodayShare('hunch', dateKey, generateShareText());
+      recordHistory('hunch', gameStatus, gameStatus === 'won' ? toLeaderboardScore(winClue, elapsedSecondsAtWin).scoreDisplay : 'Out of guesses');
     }
   }, [gameStatus]);
 
