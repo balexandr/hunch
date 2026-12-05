@@ -16,6 +16,8 @@ import { IconCheckmark, IconShare, IconXSmall, IconDash, IconLeaderboard } from 
 import { recordHistory } from './lib/history';
 import Presence from './components/Presence';
 
+const HOW_TO_PLAY_KEY = 'hunch-how-to-play-seen';
+
 export default function App() {
   const {
     puzzle, puzzleNumber, dateKey,
@@ -28,6 +30,18 @@ export default function App() {
 
   const [input, setInput] = useState('');
   const [showHelp, setShowHelp] = useState(false);
+
+  // First visit opens the tutorial, same as every other NoodleGame.
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem(HOW_TO_PLAY_KEY)) setShowHelp(true);
+    } catch {}
+  }, []);
+
+  const closeHelp = () => {
+    setShowHelp(false);
+    try { localStorage.setItem(HOW_TO_PLAY_KEY, '1'); } catch {}
+  };
   const [showStats, setShowStats] = useState(false);
   const [showResult, setShowResult] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
@@ -238,7 +252,7 @@ export default function App() {
         {footer}
       </main>
 
-      <Presence show={showHelp}>{() => <HowToPlay onClose={() => setShowHelp(false)} />}</Presence>
+      <Presence show={showHelp}>{() => <HowToPlay onClose={closeHelp} />}</Presence>
       <Presence show={showStats}>{() => <StatsScreen stats={stats} winPct={winPct} onClose={() => setShowStats(false)} />}</Presence>
       <Presence show={showResult && puzzle}>{() => (
         <ResultScreen
