@@ -14,6 +14,7 @@ import { toLeaderboardScore } from './utils/leaderboardScore';
 import { fetchTodayBoard, findMyRow, wouldQualify } from './utils/leaderboard';
 import { IconCheckmark, IconShare, IconXSmall, IconDash, IconLeaderboard } from './components/Icons';
 import { recordHistory } from './lib/history';
+import Presence from './components/Presence';
 
 export default function App() {
   const {
@@ -237,9 +238,9 @@ export default function App() {
         {footer}
       </main>
 
-      {showHelp && <HowToPlay onClose={() => setShowHelp(false)} />}
-      {showStats && <StatsScreen stats={stats} winPct={winPct} onClose={() => setShowStats(false)} />}
-      {showResult && puzzle && (
+      <Presence show={showHelp}>{() => <HowToPlay onClose={() => setShowHelp(false)} />}</Presence>
+      <Presence show={showStats}>{() => <StatsScreen stats={stats} winPct={winPct} onClose={() => setShowStats(false)} />}</Presence>
+      <Presence show={showResult && puzzle}>{() => (
         <ResultScreen
           gameStatus={gameStatus}
           puzzle={puzzle}
@@ -251,14 +252,14 @@ export default function App() {
           onDismiss={() => setShowResult(false)}
           onViewLeaderboard={() => setShowLeaderboard(true)}
         />
-      )}
-      {showLeaderboard && (
+      )}</Presence>
+      <Presence show={showLeaderboard}>{() => (
         <LeaderboardPanel
           dateKey={dateKey}
           pendingScore={gameStatus === 'won' ? toLeaderboardScore(winClue, elapsedSecondsAtWin) : null}
           onClose={() => setShowLeaderboard(false)}
         />
-      )}
+      )}</Presence>
     </div>
   );
 }
