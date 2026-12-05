@@ -53,15 +53,13 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: var(--surface);
+  background: transparent;
   color: var(--text-muted);
   font-size: 1rem;
   font-weight: 700;
-  box-shadow: 0 2px 0 var(--border-strong);
-  transition: transform 0.12s, color 0.15s;
+  transition: color 0.15s, background 0.15s;
 }
-.iconBtn:hover { color: var(--accent); }
-.iconBtn:active { transform: translateY(2px); box-shadow: none; }
+.iconBtn:hover { color: var(--accent); background: var(--surface2); }
 
 /* ── Main ───────────────────────────────────────── */
 .main {

@@ -22,8 +22,8 @@
   --red: #c4513a;
   --red-subtle: rgba(196, 81, 58, 0.1);
   --card-stock: #e9e5dc;
-  --font-sans: 'Inter', system-ui, sans-serif;
-  --font-round: 'Fredoka', 'Inter', sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --font-round: 'Fredoka', system-ui, sans-serif;
   /* Legacy names some shared components still read. */
   --amber: var(--accent);
   --font-mono: var(--font-sans);
@@ -44,7 +44,6 @@ html, body {
 
 button { cursor: pointer; border: none; background: none; font-family: inherit; color: inherit; }
 input { font-family: inherit; }
-
 
 /* ── Motion (shared across NoodleGames, see noodle_games/MOTION_DESIGN.md) ── */
 :root {

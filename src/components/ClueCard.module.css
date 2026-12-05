@@ -10,8 +10,7 @@
   gap: 12px;
   align-items: flex-start;
   padding: 14px 16px 15px 14px;
-  background:
-    linear-gradient(var(--rule-red), var(--rule-red)) top / 100% 3px no-repeat,
+  background: linear-gradient(var(--rule-red), var(--rule-red)) top / 100% 3px no-repeat,
     repeating-linear-gradient(transparent 0 25px, var(--rule-blue) 25px 26px) 0 11px,
     var(--surface);
   animation: fadeIn 0.3s ease;

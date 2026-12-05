@@ -8,8 +8,7 @@
   justify-content: center;
   gap: 4px;
   border-radius: 10px;
-  background:
-    linear-gradient(var(--rule-red), var(--rule-red)) 0 26px / 100% 1.5px no-repeat,
+  background: linear-gradient(var(--rule-red), var(--rule-red)) 0 26px / 100% 1.5px no-repeat,
     repeating-linear-gradient(transparent 0 19px, var(--rule-blue) 19px 20px) 0 28px / 100% 100% no-repeat,
     var(--surface);
   box-shadow: var(--shadow-card);
