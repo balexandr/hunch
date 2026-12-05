@@ -4,6 +4,7 @@ import { IconClose, IconTrophy } from './Icons';
 import styles from './LeaderboardPanel.module.css';
 
 const GAME_ID = 'hunch';
+const sanitizeInitials = (v) => v.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3);
 
 // pendingScore is null when opened just to browse ("view leaderboard" in
 // the header); it's { score, tiebreak, scoreDisplay } when opened right
@@ -65,10 +66,8 @@ export function LeaderboardPanel({ dateKey, pendingScore, onClose }) {
     submitWith(savedInitials);
   }, [qualifies, savedInitials, submitWith]);
 
-  // not tied to a score submission, just changes what prefills next
-  // time, so a player who's already on the board (or never qualifies
-  // again) still has a way to fix a mistyped set of initials.
-  // Changes the saved initials used for the next win.
+  // Not tied to a score submission: only changes the saved initials used
+  // for the next win, so a player already on the board can fix a typo.
   const handleEditSave = (e) => {
     e.preventDefault();
     if (initials.length < 2) return;
@@ -82,7 +81,7 @@ export function LeaderboardPanel({ dateKey, pendingScore, onClose }) {
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <button className={styles.closeBtn} onClick={onClose} aria-label="Close"><IconClose /></button>
         <div className={styles.title}>
-          <IconTrophy size={20} /> // today's leaderboard
+          <IconTrophy size={20} /> Today's Leaderboard
         </div>
 
         {editing && (
@@ -91,7 +90,7 @@ export function LeaderboardPanel({ dateKey, pendingScore, onClose }) {
             <input
               className={styles.initialsInput}
               value={initials}
-              onChange={(e) => setInitials(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3))}
+              onChange={(e) => setInitials(sanitizeInitials(e.target.value))}
               maxLength={3}
               autoFocus
               aria-label="Your initials"
@@ -109,7 +108,7 @@ export function LeaderboardPanel({ dateKey, pendingScore, onClose }) {
             <input
               className={styles.initialsInput}
               value={initials}
-              onChange={(e) => setInitials(e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 3))}
+              onChange={(e) => setInitials(sanitizeInitials(e.target.value))}
               maxLength={3}
               autoFocus
               aria-label="Your initials"
@@ -136,7 +135,7 @@ export function LeaderboardPanel({ dateKey, pendingScore, onClose }) {
         )}
 
         {outcome === 'error' && (
-          <p className={styles.outcomeMissed}>couldn't save your score — try again in a bit.</p>
+          <p className={styles.outcomeMissed}>Couldn't save your score. Try again in a bit.</p>
         )}
 
         {!board && <p className={styles.loading}>loading…</p>}

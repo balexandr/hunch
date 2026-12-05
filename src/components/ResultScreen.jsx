@@ -8,8 +8,10 @@ export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, gene
   const won = gameStatus === 'won';
 
   const squareStates = Array.from({ length: 5 }, (_, i) => {
-    if (i >= guesses.length) return 'unused';
-    return guesses[i].correct ? 'correct' : 'wrong';
+    const g = guesses[i];
+    if (!g) return 'unused';
+    if (g.skipped) return 'skipped';
+    return g.correct ? 'correct' : 'wrong';
   });
 
   async function handleShare() {

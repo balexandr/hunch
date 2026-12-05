@@ -21,6 +21,10 @@ export function HowToPlay({ onClose }) {
               <span>Wrong</span>
             </div>
             <div className={styles.exRow}>
+              <IconResultSquare state="skipped" />
+              <span>Skipped</span>
+            </div>
+            <div className={styles.exRow}>
               <IconResultSquare state="unused" />
               <span>Not used</span>
             </div>

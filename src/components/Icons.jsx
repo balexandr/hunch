@@ -2,7 +2,7 @@
 // 24x24 viewBox / stroke / currentColor style the rest of the suite
 // uses. Share text is NOT touched by this: generateShareText() in
 // useGameState.js builds the actual shared result string (guess count
-// + 🟩🟥⬜ squares), plain text sent via SMS/clipboard, a custom icon
+// + 🟩🟥⬛⬜ squares), plain text sent via SMS/clipboard, a custom icon
 // can't survive that trip, so it stays real Unicode there.
 function base(props) {
   return { viewBox: '0 0 24 24', fill: 'none', xmlns: 'http://www.w3.org/2000/svg', 'aria-hidden': true, ...props };
@@ -69,12 +69,13 @@ export function IconLeaderboard({ size = 20, ...props }) {
   );
 }
 
-// A result square, replacing the 🟩🟥⬜ emoji grid with real theme-color
+// A result square, replacing the 🟩🟥⬛⬜ emoji grid with real theme-color
 // fills instead of whatever color an OS's emoji font happens to render.
 export function IconResultSquare({ state, size = 16, ...props }) {
   const colors = {
     correct: '#2f9e62',
     wrong: '#c4513a',
+    skipped: '#b9b4aa', // same grey as the skipped pip in the top bar
     unused: '#e6dccf',
   };
   return (

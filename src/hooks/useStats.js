@@ -1,69 +1,24 @@
 import { useState, useCallback } from 'react';
+import { loadStats, saveStats, applyGameResult, expireStreak, getWinPct } from '../lib/stats';
+import { getTodayKey } from '../lib/game';
 
-const STATS_KEY = 'hunch-stats';
-
-function getDefaultStats() {
-  return {
-    gamesPlayed: 0,
-    gamesWon: 0,
-    currentStreak: 0,
-    maxStreak: 0,
-    distribution: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 },
-    lastCompletedDate: null,
-  };
-}
-
-function loadStats() {
-  try {
-    const raw = localStorage.getItem(STATS_KEY);
-    if (!raw) return getDefaultStats();
-    const defaults = getDefaultStats();
-    const parsed = JSON.parse(raw);
-    return { ...defaults, ...parsed, distribution: { ...defaults.distribution, ...parsed.distribution } };
-  } catch { return getDefaultStats(); }
-}
-
-function saveStats(stats) {
-  try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch {}
-}
-
-function isConsecutiveDay(dateA, dateB) {
-  if (!dateA || !dateB) return false;
-  const diff = Math.abs(new Date(dateB) - new Date(dateA));
-  return diff >= 86400000 && diff < 172800000;
+function loadCurrentStats() {
+  const loaded = loadStats();
+  const stats = expireStreak(loaded, getTodayKey());
+  if (stats !== loaded) saveStats(stats);
+  return stats;
 }
 
 export function useStats() {
-  const [stats, setStats] = useState(loadStats);
+  const [stats, setStats] = useState(loadCurrentStats);
 
   const recordGame = useCallback((dateKey, won, clueNumber) => {
     setStats((prev) => {
-      if (prev.lastCompletedDate === dateKey) return prev;
-      const next = { ...prev, distribution: { ...prev.distribution } };
-      next.gamesPlayed += 1;
-      next.lastCompletedDate = dateKey;
-
-      if (won) {
-        next.gamesWon += 1;
-        next.distribution[clueNumber] = (next.distribution[clueNumber] || 0) + 1;
-        if (isConsecutiveDay(prev.lastCompletedDate, dateKey) || prev.gamesPlayed === 0) {
-          next.currentStreak = prev.currentStreak + 1;
-        } else {
-          next.currentStreak = 1;
-        }
-        next.maxStreak = Math.max(next.maxStreak, next.currentStreak);
-      } else {
-        next.currentStreak = 0;
-      }
-
-      saveStats(next);
+      const next = applyGameResult(prev, dateKey, won, clueNumber);
+      if (next !== prev) saveStats(next);
       return next;
     });
   }, []);
 
-  const winPct = stats.gamesPlayed > 0
-    ? Math.round((stats.gamesWon / stats.gamesPlayed) * 100)
-    : 0;
-
-  return { stats, winPct, recordGame };
+  return { stats, winPct: getWinPct(stats), recordGame };
 }

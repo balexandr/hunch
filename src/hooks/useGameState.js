@@ -1,56 +1,34 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import puzzles from '../data/puzzles.json';
+import {
+  MAX_CLUES, MAX_GUESSES, getTodayKey, getPuzzleNumber, checkAnswer,
+  getWinClue, getScore, buildShareText, loadState, saveState, restoreState,
+} from '../lib/game';
 
-const STORAGE_KEY = 'hunch-game-state';
-const EPOCH = '2026-06-22';
-const MAX_CLUES = 5;
-const MAX_GUESSES = 5;
-
-function getTodayKey() {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date());
-}
-
-function normalize(str) {
-  return str.toLowerCase().trim()
-    .replace(/['''`]/g, '')
-    .replace(/[-–—]/g, ' ')
-    .replace(/[^a-z0-9 ]/g, '')
-    .replace(/\b(the|a|an|mr|mrs|dr|st|mt|mount|saint)\b/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function checkAnswer(guess, puzzle) {
-  const normGuess = normalize(guess);
-  if (!normGuess) return false;
-  if (normGuess === normalize(puzzle.answer)) return true;
-  if (puzzle.aliases?.some(a => normalize(a) === normGuess)) return true;
-  return puzzle.misspellings?.some(m => normalize(m) === normGuess) ?? false;
-}
-
-function loadState(dateKey) {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return null;
-    const saved = JSON.parse(raw);
-    if (saved.dateKey !== dateKey) return null;
-    return saved;
-  } catch { return null; }
-}
-
-function saveState(state) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+// Re-reads today's date key every minute and when the tab becomes visible,
+// so a tab left open past midnight ET rolls over to the new puzzle.
+function useTodayKey() {
+  const [dateKey, setDateKey] = useState(getTodayKey);
+  useEffect(() => {
+    const refresh = () => setDateKey(getTodayKey());
+    const id = setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => { clearInterval(id); document.removeEventListener('visibilitychange', refresh); };
+  }, []);
+  return dateKey;
 }
 
 export function useGameState() {
-  const dateKey = getTodayKey();
+  const dateKey = useTodayKey();
   const puzzle = puzzles[dateKey] || null;
-  const puzzleNumber = Math.floor((new Date(dateKey) - new Date(EPOCH)) / 86400000) + 1;
+  const puzzleNumber = getPuzzleNumber(dateKey);
 
   const [guesses, setGuesses] = useState([]);
   const [cluesRevealed, setCluesRevealed] = useState(1);
   const [gameStatus, setGameStatus] = useState('playing');
-  const [initialized, setInitialized] = useState(false);
+  const [recorded, setRecorded] = useState(false);
+  // The date the board state above belongs to; saving waits until it matches.
+  const [loadedKey, setLoadedKey] = useState(null);
   const [shaking, setShaking] = useState(false);
   // Leaderboard tiebreak: solve time, read back only at the instant of a
   // winning guess. Restarts on a reload mid-puzzle, persisted once a win
@@ -58,33 +36,33 @@ export function useGameState() {
   const startTimeRef = useRef(null);
   const [elapsedSecondsAtWin, setElapsedSecondsAtWin] = useState(null);
 
+  // Load (or reset to a fresh board) whenever the day changes.
   useEffect(() => {
-    if (!puzzle) { setInitialized(true); return; }
-    const saved = loadState(dateKey);
-    if (saved) {
-      setGuesses(saved.guesses || []);
-      setCluesRevealed(saved.cluesRevealed ?? 1);
-      setGameStatus(saved.gameStatus || 'playing');
-      setElapsedSecondsAtWin(saved.elapsedSecondsAtWin ?? null);
-      if ((saved.gameStatus || 'playing') === 'playing') startTimeRef.current = performance.now();
-    } else {
-      startTimeRef.current = performance.now();
-    }
-    setInitialized(true);
+    const state = restoreState(puzzle ? loadState(dateKey) : null);
+    setGuesses(state.guesses);
+    setCluesRevealed(state.cluesRevealed);
+    setGameStatus(state.gameStatus);
+    setElapsedSecondsAtWin(state.elapsedSecondsAtWin);
+    setRecorded(state.recorded);
+    startTimeRef.current = state.gameStatus === 'playing' ? performance.now() : null;
+    setLoadedKey(dateKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dateKey]);
+
+  const initialized = loadedKey === dateKey;
 
   useEffect(() => {
     if (!initialized || !puzzle) return;
-    saveState({ dateKey, guesses, cluesRevealed, gameStatus, elapsedSecondsAtWin });
-  }, [guesses, cluesRevealed, gameStatus, elapsedSecondsAtWin, initialized]);
+    saveState({ dateKey, guesses, cluesRevealed, gameStatus, elapsedSecondsAtWin, recorded });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [guesses, cluesRevealed, gameStatus, elapsedSecondsAtWin, recorded, initialized]);
 
   const submitGuess = useCallback((text) => {
     if (!puzzle || gameStatus !== 'playing') return { result: 'invalid' };
     if (guesses.length >= MAX_GUESSES) return { result: 'invalid' };
 
     const correct = checkAnswer(text, puzzle);
-    const newGuess = { text, correct };
-    const newGuesses = [...guesses, newGuess];
+    const newGuesses = [...guesses, { text, correct }];
 
     if (correct) {
       setGuesses(newGuesses);
@@ -95,8 +73,7 @@ export function useGameState() {
       return { result: 'correct' };
     }
 
-    const nextCluesRevealed = Math.min(cluesRevealed + 1, MAX_CLUES);
-    setCluesRevealed(nextCluesRevealed);
+    setCluesRevealed(Math.min(cluesRevealed + 1, MAX_CLUES));
     setGuesses(newGuesses);
 
     if (newGuesses.length >= MAX_GUESSES) {
@@ -114,8 +91,7 @@ export function useGameState() {
     if (guesses.length >= MAX_GUESSES) return;
 
     const newGuesses = [...guesses, { text: null, correct: false, skipped: true }];
-    const nextCluesRevealed = Math.min(cluesRevealed + 1, MAX_CLUES);
-    setCluesRevealed(nextCluesRevealed);
+    setCluesRevealed(Math.min(cluesRevealed + 1, MAX_CLUES));
     setGuesses(newGuesses);
 
     if (newGuesses.length >= MAX_GUESSES) {
@@ -123,24 +99,15 @@ export function useGameState() {
     }
   }, [puzzle, gameStatus, guesses, cluesRevealed]);
 
-  const winClue = gameStatus === 'won'
-    ? guesses.findIndex(g => g.correct) + 1
-    : null;
+  const markRecorded = useCallback(() => setRecorded(true), []);
 
-  const score = winClue ? 6 - winClue : 0;
+  const winClue = getWinClue(guesses, gameStatus);
+  const score = getScore(winClue);
 
-  const generateShareText = useCallback(() => {
-    if (!puzzle) return '';
-    const totalGuesses = guesses.length;
-    const won = gameStatus === 'won';
-    const guessDisplay = won ? `${totalGuesses}/${MAX_GUESSES}` : 'X/5';
-    const squares = Array.from({ length: MAX_GUESSES }, (_, i) => {
-      if (i >= totalGuesses) return '⬜';
-      if (guesses[i].skipped) return '⬛';
-      return guesses[i].correct ? '🟩' : '🟥';
-    }).join('');
-    return `Hunch #${puzzleNumber} ${guessDisplay}\n${squares}`;
-  }, [puzzle, guesses, gameStatus, puzzleNumber]);
+  const generateShareText = useCallback(
+    () => (puzzle ? buildShareText(puzzleNumber, guesses, gameStatus) : ''),
+    [puzzle, guesses, gameStatus, puzzleNumber],
+  );
 
   return {
     puzzle,
@@ -150,6 +117,8 @@ export function useGameState() {
     cluesRevealed,
     gameStatus,
     initialized,
+    recorded,
+    markRecorded,
     shaking,
     winClue,
     score,

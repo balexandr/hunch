@@ -18,7 +18,7 @@ import { recordHistory } from './lib/history';
 export default function App() {
   const {
     puzzle, puzzleNumber, dateKey,
-    guesses, cluesRevealed, gameStatus, initialized, shaking,
+    guesses, cluesRevealed, gameStatus, initialized, recorded, markRecorded, shaking,
     winClue, score, elapsedSecondsAtWin, submitGuess, skipGuess, generateShareText,
     maxGuesses, maxClues,
   } = useGameState();
@@ -33,6 +33,7 @@ export default function App() {
   const [prevCluesRevealed, setPrevCluesRevealed] = useState(1);
   const [shareAllCount, setShareAllCount] = useState(0);
   const [shareAllCopied, setShareAllCopied] = useState(false);
+  const [justFinished, setJustFinished] = useState(false);
   const inputRef = useRef(null);
   const currentYear = new Date().getFullYear();
 
@@ -42,13 +43,6 @@ export default function App() {
     setShareAllCopied(true);
     setTimeout(() => setShareAllCopied(false), 2500);
   };
-
-  const Logo = () => (
-    <h1 className={styles.title}>
-      <GameLogo />
-      <span className={styles.titleText}>Hunch</span>
-    </h1>
-  );
 
   const footer = (
     <footer className={styles.footer}>
@@ -78,19 +72,31 @@ export default function App() {
     }
   }, [gameStatus, initialized]);
 
+  // A new day (tab left open past midnight ET) starts with a clean screen.
   useEffect(() => {
-    if (gameStatus === 'won' || gameStatus === 'lost') {
-      recordGame(dateKey, gameStatus === 'won', winClue || maxClues);
-      recordTodayShare('hunch', dateKey, generateShareText());
-      recordHistory('hunch', gameStatus, gameStatus === 'won' ? toLeaderboardScore(winClue, elapsedSecondsAtWin).scoreDisplay : 'Out of guesses');
-    }
-  }, [gameStatus]);
+    setShowResult(false);
+    setPrevCluesRevealed(1);
+    setJustFinished(false);
+    setInput('');
+  }, [dateKey]);
+
+  // Finish side effects run once per day: `recorded` is persisted with the
+  // game state, so a reload of a finished game doesn't repeat them.
+  useEffect(() => {
+    if (!initialized || recorded || gameStatus === 'playing') return;
+    markRecorded();
+    setJustFinished(true);
+    recordGame(dateKey, gameStatus === 'won', winClue || maxClues);
+    recordTodayShare('hunch', dateKey, generateShareText());
+    recordHistory('hunch', gameStatus, gameStatus === 'won' ? toLeaderboardScore(winClue, elapsedSecondsAtWin).scoreDisplay : 'Out of guesses');
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameStatus, initialized, recorded]);
 
   // Auto-opens the leaderboard (initials prompt included) a beat after
   // a qualifying win, instead of making the player click "today's
   // leaderboard" to find out they made the cut.
   useEffect(() => {
-    if (gameStatus !== 'won') return;
+    if (!justFinished || gameStatus !== 'won') return;
     const t = setTimeout(() => {
       const pending = toLeaderboardScore(winClue, elapsedSecondsAtWin);
       fetchTodayBoard('hunch', dateKey).then((board) => {
@@ -103,7 +109,7 @@ export default function App() {
     }, 2000);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [gameStatus]);
+  }, [justFinished, gameStatus]);
 
   useEffect(() => {
     setShareAllCount(getCompletedTodayCount(dateKey));
@@ -126,7 +132,10 @@ export default function App() {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.headerLeft}>
-            <Logo />
+            <h1 className={styles.title}>
+              <GameLogo />
+              <span className={styles.titleText}>Hunch</span>
+            </h1>
             <div className={styles.subtitle}>five clues, one answer</div>
           </div>
           <div className={styles.headerActions}>
@@ -165,7 +174,6 @@ export default function App() {
                 if (guess?.correct) cls += ` ${styles.attemptCorrect}`;
                 else if (guess?.skipped) cls += ` ${styles.attemptSkipped}`;
                 else if (guess) cls += ` ${styles.attemptWrong}`;
-                else if (i < guesses.length) cls += ` ${styles.attemptUsed}`;
                 return <span key={i} className={cls} />;
               })}
             </div>
