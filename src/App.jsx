@@ -15,6 +15,7 @@ import { fetchTodayBoard, findMyRow, wouldQualify } from './utils/leaderboard';
 import { IconCheckmark, IconShare, IconXSmall, IconDash, IconLeaderboard } from './components/Icons';
 import { recordHistory } from './lib/history';
 import Presence from './components/Presence';
+import { haptic } from './utils/haptics';
 
 const HOW_TO_PLAY_KEY = 'hunch-how-to-play-seen';
 
@@ -25,6 +26,9 @@ export default function App() {
     winClue, score, elapsedSecondsAtWin, submitGuess, skipGuess, generateShareText,
     maxGuesses, maxClues,
   } = useGameState();
+
+  // Buzz on a wrong guess (Android; iOS skips it while the input has focus).
+  useEffect(() => { if (shaking) haptic('error'); }, [shaking]);
 
   const { stats, winPct, recordGame } = useStats();
 
@@ -104,6 +108,7 @@ export default function App() {
     recordGame(dateKey, gameStatus === 'won', winClue || maxClues);
     recordTodayShare('hunch', dateKey, generateShareText());
     recordHistory('hunch', gameStatus, gameStatus === 'won' ? toLeaderboardScore(winClue, elapsedSecondsAtWin).scoreDisplay : 'Out of guesses');
+    haptic(gameStatus === 'won' ? 'success' : 'error');
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [gameStatus, initialized, recorded]);
 
