@@ -86,7 +86,7 @@
   transition: transform 0.1s, box-shadow 0.1s;
 }
 
-.btnShare { background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-deep); }
+.btnShare { background: var(--accent); color: var(--on-accent); box-shadow: 0 4px 0 var(--accent-deep); }
 .btnShare:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-deep); }
 
 .btnStats { background: var(--surface2); color: var(--text); box-shadow: 0 4px 0 var(--border-strong); }

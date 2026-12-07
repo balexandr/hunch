@@ -8,7 +8,7 @@ export function StatsScreen({ stats, winPct, onClose }) {
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={e => e.stopPropagation()}>
         <button className={styles.close} onClick={onClose} aria-label="Close"><IconClose /></button>
-        <div className={styles.title}>Statistics</div>
+        <h2 className={styles.title}>Statistics</h2>
 
         <div className={styles.grid}>
           <div className={styles.stat}>

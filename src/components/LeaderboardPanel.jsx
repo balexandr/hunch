@@ -80,9 +80,9 @@ export function LeaderboardPanel({ dateKey, pendingScore, onClose }) {
     <div className={styles.overlay} onClick={onClose}>
       <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
         <button className={styles.closeBtn} onClick={onClose} aria-label="Close"><IconClose /></button>
-        <div className={styles.title}>
+        <h2 className={styles.title}>
           <IconTrophy size={20} /> Today's Leaderboard
-        </div>
+        </h2>
 
         {editing && (
           <form className={styles.initialsForm} onSubmit={handleEditSave}>
