@@ -5,7 +5,7 @@
 // --from to --to. Dates before --from, and today or earlier (ET), are never
 // touched: those puzzles are live or already played.
 //
-//   node scripts/build-fun-pool.mjs                   # check + write tomorrow .. 2027-12-31
+//   node scripts/build-fun-pool.mjs                   # check + write tomorrow .. 2028-03-31
 //   node scripts/build-fun-pool.mjs --from=2027-01-01 # check + write from a later date
 //   node scripts/build-fun-pool.mjs --check           # check only
 import fs from 'node:fs';
@@ -17,7 +17,7 @@ import { POOL_START, addDays, checkPool, firstWritableDate, placePool } from './
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, '../src/data/puzzles.json');
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, v = '1'] = a.replace(/^--/, '').split('='); return [k, v]; }));
-const TO = args.to || '2027-12-31';
+const TO = args.to || '2028-03-31';
 const requested = args.from || POOL_START;
 const FROM = firstWritableDate(requested, getTodayKey());
 if (FROM !== requested && args.from) console.log(`--from ${requested} is not writable; starting at ${FROM}`);

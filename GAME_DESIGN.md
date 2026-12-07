@@ -64,3 +64,14 @@ lighter rebrand and a more fun answer pool. Core rules unchanged.
   pickles, opossum tick-eating study). Misspellings that are real other
   words were removed (mouse for moose, links for lynx). Average clue
   length dropped from ~156 to ~59 characters.
+
+## Extended to 2028-03-31 (2026-12-07)
+
+- User ask: every NoodleGame ends on the same date (2028-03-31).
+- scripts/content/14..16.json: 91 puzzles for Jan-Mar 2028, same rules and
+  mix. Seasonal days: Times Square (Jan 1), Groundhog (Feb 2), Cupid
+  (Feb 14), Leap Year (Feb 29, 2028 is a leap year), Pi (Mar 14), Shamrock
+  (Mar 17). Dragonfly moved from the end of 13.json (it was an unplaced
+  2028-01-01 extra) to February so the seasonal days line up.
+- Debated claims softened (tulip-mania prices). build-fun-pool.mjs now
+  defaults to --to=2028-03-31.
