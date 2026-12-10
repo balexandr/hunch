@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { IconClose, IconCheckmark, IconResultSquare, IconLeaderboard } from './Icons';
 import styles from './ResultScreen.module.css';
 import { withLink } from '../utils/shareLink';
+import NextPuzzle from './NextPuzzle';
+import PlayNext from './PlayNext';
 
 export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, generateShareText, onShowStats, onDismiss, onViewLeaderboard }) {
   const [copied, setCopied] = useState(false);
@@ -73,6 +75,8 @@ export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, gene
             <IconLeaderboard size={14} /> Today's leaderboard
           </button>
         )}
+        <PlayNext current="hunch" />
+        <NextPuzzle />
         {copied && <div className={styles.copied}><IconCheckmark size={13} /> Copied to clipboard</div>}
       </div>
     </div>
