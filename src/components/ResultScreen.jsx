@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { IconClose, IconCheckmark, IconResultSquare, IconLeaderboard } from './Icons';
 import styles from './ResultScreen.module.css';
+import { withLink } from '../utils/shareLink';
 
 export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, generateShareText, onShowStats, onDismiss, onViewLeaderboard }) {
   const [copied, setCopied] = useState(false);
@@ -18,17 +19,17 @@ export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, gene
     const text = generateShareText();
     if (navigator.share) {
       try {
-        await navigator.share({ text });
+        await navigator.share({ text: withLink(text) });
         return;
       } catch {
         // cancelled or failed, fall through
       }
     }
     try {
-      await navigator.clipboard.writeText(text);
+      await navigator.clipboard.writeText(withLink(text));
     } catch {
       const ta = document.createElement('textarea');
-      ta.value = text;
+      ta.value = withLink(text);
       ta.style.cssText = 'position:fixed;opacity:0';
       document.body.appendChild(ta);
       ta.select();
