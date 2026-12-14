@@ -268,6 +268,8 @@ export default function App() {
           guesses={guesses}
           score={score}
           winClue={winClue}
+          stats={stats}
+          winPct={winPct}
           generateShareText={generateShareText}
           onShowStats={() => { setShowResult(false); setShowStats(true); }}
           onDismiss={() => setShowResult(false)}

@@ -13,19 +13,19 @@ export function StatsScreen({ stats, winPct, onClose }) {
         <div className={styles.grid}>
           <div className={styles.stat}>
             <div className={styles.statVal}>{stats.gamesPlayed}</div>
-            <div className={styles.statLabel}>played</div>
+            <div className={styles.statLabel}>Played</div>
           </div>
           <div className={styles.stat}>
             <div className={styles.statVal}>{winPct}</div>
-            <div className={styles.statLabel}>win %</div>
+            <div className={styles.statLabel}>Win %</div>
           </div>
           <div className={styles.stat}>
             <div className={styles.statVal}>{stats.currentStreak}</div>
-            <div className={styles.statLabel}>streak</div>
+            <div className={styles.statLabel}>Streak</div>
           </div>
           <div className={styles.stat}>
             <div className={styles.statVal}>{stats.maxStreak}</div>
-            <div className={styles.statLabel}>best</div>
+            <div className={styles.statLabel}>Best streak</div>
           </div>
         </div>
 

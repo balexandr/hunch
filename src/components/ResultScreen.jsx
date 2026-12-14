@@ -5,7 +5,7 @@ import { withLink } from '../utils/shareLink';
 import NextPuzzle from './NextPuzzle';
 import PlayNext from './PlayNext';
 
-export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, generateShareText, onShowStats, onDismiss, onViewLeaderboard }) {
+export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, stats, winPct, generateShareText, onShowStats, onDismiss, onViewLeaderboard }) {
   const [copied, setCopied] = useState(false);
 
   const won = gameStatus === 'won';
@@ -62,6 +62,26 @@ export function ResultScreen({ gameStatus, puzzle, guesses, score, winClue, gene
         <div className={styles.squares}>
           {squareStates.map((state, i) => <IconResultSquare key={i} state={state} />)}
         </div>
+        {stats && (
+          <div className={styles.statsRow}>
+            <div className={styles.stat}>
+              <span className={styles.statValue}>{stats.gamesPlayed}</span>
+              <span className={styles.statLabel}>Played</span>
+            </div>
+            <div className={styles.stat}>
+              <span className={styles.statValue}>{winPct}</span>
+              <span className={styles.statLabel}>Win %</span>
+            </div>
+            <div className={styles.stat}>
+              <span className={styles.statValue}>{stats.currentStreak}</span>
+              <span className={styles.statLabel}>Streak</span>
+            </div>
+            <div className={styles.stat}>
+              <span className={styles.statValue}>{stats.maxStreak}</span>
+              <span className={styles.statLabel}>Best streak</span>
+            </div>
+          </div>
+        )}
         <div className={styles.actions}>
           <button className={styles.btnShare} onClick={handleShare}>
             Share result
