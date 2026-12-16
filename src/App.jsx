@@ -17,7 +17,6 @@ import { recordHistory } from './lib/history';
 import Presence from './components/Presence';
 import { haptic } from './utils/haptics';
 import BugReport from './components/BugReport';
-import { useShareAllCard } from './utils/useShareAllCard';
 
 const HOW_TO_PLAY_KEY = 'hunch-how-to-play-seen';
 
@@ -58,9 +57,7 @@ export default function App() {
   const inputRef = useRef(null);
   const currentYear = new Date().getFullYear();
 
-  const shareAllCard = useShareAllCard(dateKey, shareAllCount);
   const handleShareAll = async () => {
-    if (await shareAllCard.share()) return;
     const outcome = await shareAllCompleted(dateKey);
     if (outcome !== 'copied') return;
     setShareAllCopied(true);
